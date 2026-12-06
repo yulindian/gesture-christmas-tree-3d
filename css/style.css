@@ -127,40 +127,91 @@ h1 {
     text-align: center;
     line-height: 1.22;
     word-break: break-word;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-/* ============ 用户名输入（复古磨砂胶囊） ============ */
-.name-editor {
-    pointer-events: auto;
-    transition: opacity 0.4s ease, transform 0.4s ease;
+h1:hover {
+    opacity: 1;
+}
+
+/* ============ 定制署名弹窗 ============ */
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 85;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(4, 9, 18, 0.68);
+    backdrop-filter: blur(8px);
+    animation: fade-in 0.25s ease both;
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.name-modal-card {
+    max-width: 360px;
+    width: 100%;
+    padding: 26px 28px;
+    box-sizing: border-box;
+    border: 1px solid var(--accent-soft);
+    border-radius: 16px;
+    background: var(--card-bg);
+    box-shadow: var(--inner-highlight), 0 24px 64px rgba(0, 0, 0, 0.72);
+    text-align: center;
+}
+
+.name-modal-card h2 {
+    margin: 0 0 6px;
+    color: var(--accent-text);
+    font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 4px;
 }
 
 #user-name-input {
-    width: 176px;
-    padding: 6px 16px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 16px;
+    margin: 4px 0 18px;
     border-radius: 999px;
     border: 1px solid var(--accent-soft);
-    background: var(--panel-bg);
-    box-shadow: var(--inner-highlight), 0 6px 20px rgba(0, 0, 0, 0.32);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: var(--inner-highlight);
     color: var(--accent-text);
     font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', 'Songti SC', serif;
-    font-size: 14px;
+    font-size: 16px;
     letter-spacing: 2px;
     text-align: center;
     outline: none;
-    backdrop-filter: blur(10px);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, width 0.3s ease;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 #user-name-input::placeholder {
     color: var(--hint-color);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 #user-name-input:focus {
-    width: 214px;
     border-color: var(--accent);
     box-shadow: var(--inner-highlight), 0 0 18px var(--accent-glow);
+}
+
+.name-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.name-modal-actions .upload-btn {
+    flex: 1;
 }
 
 /* ============ 右上角控制按钮（复古微光胶囊） ============ */

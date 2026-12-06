@@ -18,6 +18,7 @@ const NAME_KEY = 'grand-luxury-tree:username';
 let statusEl = null;
 let debugEl = null;
 let onboardingEl = null;
+let nameModalEl = null;
 let titleEl = null;
 let nameInputEl = null;
 let themeBtnEl = null;
@@ -29,6 +30,7 @@ export function initUI() {
     statusEl = document.getElementById('status-info');
     debugEl = document.getElementById('debug-info');
     onboardingEl = document.getElementById('onboarding');
+    nameModalEl = document.getElementById('name-modal');
     titleEl = document.getElementById('main-title');
     nameInputEl = document.getElementById('user-name-input');
     themeBtnEl = document.getElementById('theme-btn');
@@ -41,6 +43,21 @@ export function initUI() {
     document.getElementById('save-btn').addEventListener('click', onSave);
     document.getElementById('help-btn').addEventListener('click', () => toggleOnboarding(true));
     document.getElementById('onboarding-close').addEventListener('click', () => toggleOnboarding(false));
+
+    document.getElementById('name-btn')?.addEventListener('click', () => toggleNameModal(true));
+    titleEl?.addEventListener('click', () => {
+        if (!document.body.classList.contains('immersive-mode')) toggleNameModal(true);
+    });
+    document.getElementById('name-confirm-btn')?.addEventListener('click', () => toggleNameModal(false));
+    document.getElementById('name-clear-btn')?.addEventListener('click', () => {
+        if (nameInputEl) nameInputEl.value = '';
+        updateTitle('');
+        writeStorage(NAME_KEY, '');
+        toggleNameModal(false);
+    });
+    nameModalEl?.addEventListener('click', (e) => {
+        if (e.target === nameModalEl) toggleNameModal(false);
+    });
 
     themeBtnEl?.addEventListener('click', onToggleTheme);
     musicBtnEl?.addEventListener('click', onToggleMusic);
@@ -74,10 +91,21 @@ function initUserName() {
     });
 
     nameInputEl.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            nameInputEl.blur();
+        if (e.key === 'Enter' || e.key === 'Escape') {
+            toggleNameModal(false);
         }
     });
+}
+
+function toggleNameModal(show) {
+    if (!nameModalEl) return;
+    nameModalEl.hidden = !show;
+    if (show && nameInputEl) {
+        requestAnimationFrame(() => {
+            nameInputEl.focus();
+            nameInputEl.select();
+        });
+    }
 }
 
 function updateTitle(name) {
@@ -199,6 +227,7 @@ function onKeyDown(e) {
         if (document.body.classList.contains('immersive-mode')) {
             setImmersiveMode(false);
         }
+        toggleNameModal(false);
         toggleOnboarding(false);
         return;
     }

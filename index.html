@@ -33,17 +33,7 @@
 
     <div id="ui-layer">
         <div class="title-block">
-            <h1 id="main-title">Merry Christmas</h1>
-            <div class="name-editor">
-                <input
-                    id="user-name-input"
-                    type="text"
-                    maxlength="24"
-                    placeholder="写下你的名字…"
-                    aria-label="输入你的名字"
-                    autocomplete="off"
-                >
-            </div>
+            <h1 id="main-title" title="点击修改署名">Merry Christmas</h1>
         </div>
 
         <div class="controls-wrapper">
@@ -66,7 +56,8 @@
                 <button class="upload-btn" id="immersive-btn" type="button">放大沉浸</button>
                 <button class="upload-btn" id="save-btn" type="button">保存截图</button>
             </div>
-            <div class="btn-group btn-group-single">
+            <div class="btn-group">
+                <button class="upload-btn" id="name-btn" type="button">定制署名</button>
                 <button class="upload-btn" id="help-btn" type="button">操作说明</button>
             </div>
         </div>
@@ -74,6 +65,26 @@
 
     <!-- 放大沉浸模式下仅留一个极淡的退出按钮，平时不打扰画面 -->
     <button id="exit-immersive-btn" class="exit-immersive-btn" type="button">退出放大</button>
+
+    <!-- 定制署名弹窗（平时不占位，不遮挡树顶星光） -->
+    <div id="name-modal" class="modal-backdrop" hidden>
+        <div class="name-modal-card">
+            <h2>定制专属署名</h2>
+            <p class="onboarding-subtitle">将展示在顶部圣诞标题中，留空则恢复默认</p>
+            <input
+                id="user-name-input"
+                type="text"
+                maxlength="24"
+                placeholder="输入名字或昵称…"
+                aria-label="输入你的名字"
+                autocomplete="off"
+            >
+            <div class="name-modal-actions">
+                <button class="upload-btn" id="name-clear-btn" type="button">清空署名</button>
+                <button class="upload-btn is-active" id="name-confirm-btn" type="button">确定</button>
+            </div>
+        </div>
+    </div>
 
     <!-- 操作说明与首次引导弹窗 -->
     <div id="onboarding" hidden>

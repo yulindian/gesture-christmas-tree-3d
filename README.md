@@ -2,15 +2,24 @@
 
 # 🎄 手势控制 3D 粒子圣诞树（双配色互动版）
 
-**挥挥手，让由数千发光粒子组成的 3D 圣诞树聚散成星云；支持鎏金圣诞 / 银白冰雪双配色、照片墙、圣诞配乐与全屏无干扰沉浸模式。**
+**挥挥手，让由数千发光粒子组成的 3D 圣诞树聚散成星云；支持鎏金圣诞 / 银白冰雪双配色、照片墙、圣诞配乐、专属署名与全屏无干扰沉浸模式。**
 
+[**▶ 在线体验**](https://yulindian.github.io/gesture-christmas-tree-3d/) · [GitHub 仓库](https://github.com/yulindian/gesture-christmas-tree-3d)
+
+[![Live Demo](https://img.shields.io/badge/demo-online-d4af37?style=flat-square)](https://yulindian.github.io/gesture-christmas-tree-3d/)
 [![Three.js](https://img.shields.io/badge/three.js-r160-000000?style=flat-square&logo=three.js&logoColor=white)](https://threejs.org/)
 [![MediaPipe](https://img.shields.io/badge/MediaPipe-hand%20tracking-00897b?style=flat-square)](https://developers.google.com/mediapipe)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-<img src="assets/og-image.png" alt="3D Interactive Christmas Tree" width="820">
-
 </div>
+
+---
+
+## 🖼️ 双配色实拍展示
+
+| ✨ 鎏金圣诞（暖金复古） | ❄️ 银白冰雪（极夜星河） |
+| :---: | :---: |
+| <img src="assets/preview-gold.png" alt="鎏金圣诞配色效果" width="420"> | <img src="assets/preview-silver.png" alt="银白冰雪配色效果" width="420"> |
 
 ---
 
@@ -20,12 +29,43 @@
 
 纯前端零构建依赖，无需安装 Node 打包工具，打开本地静态服务或部署到 GitHub Pages 即可体验：
 
-- **全中文操作界面**：右上角控制按钮、加载提示、首次引导与交互提示全部中文化。
-- **鎏金圣诞 / 银白冰雪双配色一键切换**：实时热切换背景、雾效、Bloom 辉光、灯光、树身粒子、树顶星光、飘雪与相框边框，切换时保留已上传的所有照片。
-- **放大沉浸（无干扰）模式**：点击「放大沉浸」即可进入全屏纯净视角，自动隐藏所有控制按钮、输入框、摄像头小窗与状态栏，仅保留极淡的悬停「退出放大」按钮（或按 `Esc` 退出）。
+- **复古磨砂中文界面**：古典中文字体（`Cormorant Garamond` + `ZCOOL XiaoWei` + `Noto Serif SC`）搭配微光胶囊按钮，全部操作提示收纳于「操作说明」弹窗，画面干净克制。
+- **鎏金圣诞 / 银白冰雪双配色一键热切换**：实时切换背景、雾效、Bloom 辉光、灯光、树身粒子、树顶星光、飘雪与相框边框，切换时完整保留已上传的所有照片。
+- **无遮挡专属署名**：点击顶部标题或右上角 **`定制署名`** 按钮弹出复古署名卡片，实时定制 `Merry Christmas, <你的名字>` 并本地记忆，平时零占位、不遮挡树顶星光。
+- **放大沉浸（无干扰）模式**：点击 **`放大沉浸`** 进入全屏纯净视图，自动隐藏所有控制按钮、摄像头小窗与状态栏，仅保留极淡的悬停「退出放大」按钮（或按 `Esc` 恢复）。
 - **内置圣诞八音盒配乐**：基于 Web Audio API 本地合成 *Jingle Bells* + *We Wish You a Merry Christmas* 柔和循环配乐，离线可用、无外链失效风险。
-- **自定义用户名标题**：在顶部输入框输入名字后，实时展示为 `Merry Christmas, <你的名字>` 并自动本地记忆。
-- **隔空手势 + 照片记忆墙**：基于 Three.js + Google MediaPipe Hands，支持上传本地照片或整个文件夹，生成环绕圣诞树的拍立得记忆画廊。
+- **隔空手势 + 照片记忆墙**：基于 Three.js + Google MediaPipe Hands，支持单选多图或一键导入整个相册文件夹，生成环绕圣诞树的拍立得记忆画廊。
+
+---
+
+## 🤖 给 AI 助手 / Vibe Coding 用户的应用方案
+
+如果你不熟悉前端代码，准备把这个项目交给 **AI 编程助手**（如 Antigravity、Cursor、Claude Code、Codex、Windsurf 等）帮你运行、魔改或做一份送给朋友的专属圣诞礼物，可以直接参考下面这套方案：
+
+### 1. 直接复制给 AI 的指令模板
+
+- **本地一键运行**：
+  > 请帮我拉取 `https://github.com/yulindian/gesture-christmas-tree-3d`，用本地静态服务器启动（不要直接打开 `file://`），给我一个 `http://localhost` 预览地址。
+
+- **定制送给朋友的专属版本（改默认名字 + 预置照片 + 默认银白配色）**：
+  > 请帮我基于这个项目定制一份圣诞礼物版：把默认标题署名改成“XX”，默认配色设为 `silver`（银白冰雪），把我提供的这几张照片放到 `images/` 目录并自动生成 `images/manifest.json`，最后帮我部署到我的 GitHub Pages 并给我一个可直接打开的链接。
+
+- **新增第三套配色（如樱花粉 / 极光紫）**：
+  > 请参考 `js/config.js` 里的 `THEMES` 和 `css/style.css` 里的 `:root[data-theme='...']`，再增加一套「樱花粉雪」配色，并在 `js/ui.js` 的主题切换按钮里支持三套配色循环切换。
+
+- **替换成自己的 MP3 背景音乐**：
+  > 请把 `js/music.js` 改成优先播放本地 `assets/bgm.mp3`（支持循环与音量淡入淡出），同时保留右上角「播放圣诞配乐 / 暂停圣诞配乐」开关按钮。
+
+### 2. AI 改造坐标速查表（让 AI 一步改到位）
+
+| 想改什么 | 目标文件 | 关键位置 / 说明 |
+| :--- | :--- | :--- |
+| **配色、光照、Bloom 辉光** | `js/config.js` + `css/style.css` | 修改 `THEMES` 中的 3D 颜色参数与 CSS 变量 `:root[data-theme='...']` |
+| **默认标题、署名与按钮文案** | `index.html` + `js/ui.js` | 修改 `#main-title`、`updateTitle()` 及弹窗内容 |
+| **手势灵敏度与识别阈值** | `js/config.js` + `js/gestures.js` | 调整 `CONFIG.gestures` 中的 `fistExtensionRatio`、`openExtensionRatio`、`pinchRatio` |
+| **背景音乐旋律或音频源** | `js/music.js` | 修改 `MELODY` 音符序列，或替换为 `<audio>` 播放本地 MP3 |
+| **照片数量上限与螺旋圈数** | `js/config.js` + `js/photos.js` | 调整 `CONFIG.photos.maxCount`、`loops` 或 `updatePhotoLayout()` |
+| **预置默认相册（免手动上传）** | `images/manifest.json` | 放照片进 `images/` 并把文件名写进 `manifest.json` 数组即可自动加载 |
 
 ---
 
@@ -46,10 +86,11 @@
 | 操作 | 效果 |
 | --- | --- |
 | 左键拖拽 / 滚轮 | 旋转视角 / 缩放距离 |
+| 点击顶部标题或 `定制署名` | 修改或清空专属圣诞署名 |
 | 点击 `切换银白配色` / `切换鎏金配色` | 一键切换双配色主题 |
 | 点击 `播放圣诞配乐` / `暂停圣诞配乐` | 开关圣诞八音盒背景音乐 |
 | 点击 `放大沉浸` | 进入无干扰全屏欣赏模式 |
-| <kbd>Esc</kbd> | 退出放大沉浸模式 / 关闭引导弹窗 |
+| <kbd>Esc</kbd> | 退出放大沉浸模式 / 关闭弹窗 |
 | <kbd>H</kbd> | 隐藏或恢复全部 UI |
 | <kbd>T</kbd> / <kbd>S</kbd> | 手动切换「聚成树」/「散开星云」 |
 | <kbd>D</kbd> | 显示或隐藏手势识别调试数值 |
@@ -58,8 +99,9 @@
 
 ## 🖼️ 上传自己的照片
 
-1. **网页内一键上传（推荐）**：点击右上角 **`选择照片`** 或 **`选择文件夹`**，即可实时挂到圣诞树上。
-2. **目录预加载**：将照片放入 `images/`，并参考 `images/manifest.example.json` 创建 `images/manifest.json` 列出文件名：
+1. **选择照片**：手动挑选单张或多张图片实时挂到圣诞树上。
+2. **选择文件夹**：一次性批量导入整个相册文件夹（最多 120 张）。
+3. **目录预加载**：将照片放入 `images/`，并参考 `images/manifest.example.json` 创建 `images/manifest.json` 列出文件名：
    ```json
    ["photo-01.jpg", "photo-02.jpg", "photo-03.png"]
    ```
@@ -69,8 +111,6 @@
 ## 🚀 本地运行
 
 ⚠️ **请勿直接双击 `index.html`**。浏览器出于安全策略限制，ES Modules 与摄像头权限必须在 `http://localhost` 或 `https://` 下才能正常工作。
-
-在项目根目录运行任意静态服务器即可：
 
 ```bash
 git clone https://github.com/yulindian/gesture-christmas-tree-3d.git
@@ -90,34 +130,6 @@ npx http-server -p 8123
 | --- | --- |
 | `?demo=1` | 自动循环演示模式（聚成树 → 散开 → 看照片），适合录屏或大屏展示 |
 | `?quality=high\|medium\|low` | 手动指定画质档位（默认按设备性能自动适配） |
-
----
-
-## 🛠️ 技术栈与目录结构
-
-- **[Three.js](https://threejs.org/) 0.160** — WebGL 3D 渲染、InstancedMesh 粒子系统、UnrealBloom 辉光后期
-- **[MediaPipe Tasks Vision](https://developers.google.com/mediapipe) 0.10** — 浏览器端实时手势识别
-- **Web Audio API** — 本地实时合成圣诞八音盒背景配乐
-
-```text
-index.html          页面入口
-css/style.css       鎏金 / 银白双主题与无干扰沉浸模式样式
-js/
-  main.js           启动流程与渲染主循环
-  config.js         双配色主题定义、粒子数、手势阈值与画质分档
-  scene.js          场景、灯光、Bloom 后期与鼠标轨道控制
-  tree.js           树身装饰物（InstancedMesh）、树顶星、悬浮星尘
-  particle.js       粒子在树形 / 星云 / 聚焦三种形态间的平滑过渡
-  photos.js         照片上传、相框材质与螺旋排布
-  snow.js           飘雪特效
-  gestures.js       MediaPipe 手势识别
-  music.js          Web Audio API 圣诞八音盒配乐合成器
-  capture.js        高清截图导出
-  demo.js           自动循环演示模式
-  ui.js             中文界面、双主题切换、用户名、配乐与全屏无干扰模式
-  utils.js          工具函数与程序化贴图
-images/             可选的本地照片预加载目录
-```
 
 ---
 
