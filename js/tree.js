@@ -12,6 +12,7 @@ import { Particle, particleSystem, registerInstancedMesh } from './particle.js';
 import { createCaneTexture } from './utils.js';
 
 let star = null;
+let starHalo = null;
 let treeMaterials = null;
 let dustMaterial = null;
 
@@ -78,6 +79,9 @@ export function createTree() {
 
     star = createStar();
     mainGroup.add(star);
+
+    starHalo = createStarHalo();
+    mainGroup.add(starHalo);
 }
 
 /** 按权重把 total 个名额分配给各种装饰物。 */
@@ -115,8 +119,64 @@ export function updateStar() {
 
     star.lookAt(camera.position);
 
+    const pulse = Math.sin(clock.elapsedTime * 1.6);
     // 轻微的明暗呼吸，让树顶不至于死板
-    star.material.emissiveIntensity = 1.0 + 0.35 * Math.sin(clock.elapsedTime * 1.6);
+    star.material.emissiveIntensity = 1.0 + 0.35 * pulse;
+
+    if (starHalo) {
+        const s = 6.2 + 0.65 * pulse;
+        starHalo.scale.set(s, s, 1);
+    }
+}
+
+function createStarHalo() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    const c = 128;
+
+    // 中心柔光晕
+    const radial = ctx.createRadialGradient(c, c, 0, c, c, 120);
+    radial.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+    radial.addColorStop(0.22, 'rgba(220, 240, 255, 0.55)');
+    radial.addColorStop(0.55, 'rgba(150, 200, 255, 0.14)');
+    radial.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = radial;
+    ctx.fillRect(0, 0, 256, 256);
+
+    // 细长十字星芒
+    const drawRay = (rx, ry) => {
+        ctx.save();
+        ctx.translate(c, c);
+        ctx.scale(rx, ry);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        g.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+        g.addColorStop(0.45, 'rgba(215, 238, 255, 0.28)');
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    };
+    drawRay(124, 5.5);
+    drawRay(5.5, 124);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    const material = new THREE.SpriteMaterial({
+        map: texture,
+        color: 0xffe4a0,
+        transparent: true,
+        opacity: 0.42,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+    });
+
+    const sprite = new THREE.Sprite(material);
+    sprite.position.set(0, CONFIG.particles.treeHeight / 2 + 1.2, 0);
+    sprite.scale.set(6.2, 6.2, 1);
+    return sprite;
 }
 
 function createStar() {
@@ -202,6 +262,11 @@ export function applyTreeTheme(theme) {
     if (star) {
         star.material.color.setHex(m.star.color);
         star.material.emissive.setHex(m.star.emissive);
+    }
+
+    if (starHalo) {
+        starHalo.material.color.setHex(theme.id === 'silver' ? 0xd8f0ff : 0xffe4a0);
+        starHalo.material.opacity = theme.id === 'silver' ? 0.72 : 0.36;
     }
 
     if (dustMaterial) {
