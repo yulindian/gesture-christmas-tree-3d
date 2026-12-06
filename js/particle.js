@@ -135,8 +135,8 @@ export class Particle {
     targetScale(mode, isFocused) {
         if (this.isDust) {
             if (mode === 'TREE') {
-                // 银白冰雪主题下保留细密环绕的微闪星尘，营造碎钻星河氛围；鎏金版保持原本利落效果
-                if (STATE.theme === 'silver') {
+                // 银白冰雪与樱花粉雪主题下保留细密环绕的微闪星尘，营造星河 / 落樱氛围
+                if (STATE.theme === 'silver' || STATE.theme === 'sakura') {
                     return this.baseScale * (0.42 + 0.38 * Math.sin(clock.elapsedTime * 3.2 + this.mesh.id));
                 }
                 return 0;

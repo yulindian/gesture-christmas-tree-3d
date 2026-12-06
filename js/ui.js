@@ -113,7 +113,14 @@ function updateTitle(name) {
     titleEl.textContent = name ? `Merry Christmas, ${name}` : 'Merry Christmas';
 }
 
-/* ---------- 鎏金 / 银白双配色切换 ---------- */
+/* ---------- 鎏金 / 银白 / 樱花粉三配色循环切换 ---------- */
+
+const THEME_ORDER = ['gold', 'silver', 'sakura'];
+const NEXT_THEME_LABEL = {
+    gold: '切换银白配色',
+    silver: '切换樱花粉',
+    sakura: '切换鎏金配色',
+};
 
 function initSavedTheme() {
     const saved = readStorage(THEME_KEY);
@@ -122,7 +129,8 @@ function initSavedTheme() {
 }
 
 function onToggleTheme() {
-    const next = STATE.theme === 'gold' ? 'silver' : 'gold';
+    const idx = THEME_ORDER.indexOf(STATE.theme);
+    const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
     applyTheme(next, true);
 }
 
@@ -137,7 +145,7 @@ export function applyTheme(themeId, persist = true) {
     applySnowTheme(theme);
 
     if (themeBtnEl) {
-        themeBtnEl.textContent = theme.id === 'gold' ? '切换银白配色' : '切换鎏金配色';
+        themeBtnEl.textContent = NEXT_THEME_LABEL[theme.id] || '切换配色';
     }
     if (persist) {
         writeStorage(THEME_KEY, theme.id);

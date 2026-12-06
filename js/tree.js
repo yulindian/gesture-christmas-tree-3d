@@ -265,8 +265,13 @@ export function applyTreeTheme(theme) {
     }
 
     if (starHalo) {
-        starHalo.material.color.setHex(theme.id === 'silver' ? 0xd8f0ff : 0xffe4a0);
-        starHalo.material.opacity = theme.id === 'silver' ? 0.72 : 0.36;
+        const haloStyle = {
+            gold: { color: 0xffe4a0, opacity: 0.36 },
+            silver: { color: 0xd8f0ff, opacity: 0.72 },
+            sakura: { color: 0xffb8dc, opacity: 0.68 },
+        }[theme.id] || { color: 0xffe4a0, opacity: 0.36 };
+        starHalo.material.color.setHex(haloStyle.color);
+        starHalo.material.opacity = haloStyle.opacity;
     }
 
     if (dustMaterial) {

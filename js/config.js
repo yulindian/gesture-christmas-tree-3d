@@ -54,6 +54,31 @@ export const THEMES = {
             snow: { color: 0xeef7ff, opacity: 0.95 },
         },
     },
+    sakura: {
+        id: 'sakura',
+        label: '樱花粉雪',
+        bg: 0x0d0611,
+        fog: 0x14081b,
+        fogDensity: 0.015,
+        bloom: { threshold: 0.58, strength: 0.65, radius: 0.54 },
+        lights: {
+            ambient: { color: 0xffe6f2, intensity: 0.48 },
+            inner: { color: 0xffa6cf, intensity: 2.5 },
+            spotPrimary: { color: 0xfff0f7, intensity: 1320 },
+            spotSecondary: { color: 0xc27bff, intensity: 980 },
+            fill: { color: 0xffd8ea, intensity: 0.7 },
+        },
+        materials: {
+            primary: { color: 0xffcfe3, emissive: 0xb05280, emissiveIntensity: 0.36, metalness: 0.92, roughness: 0.08 },
+            body: { color: 0x1b0b18, emissive: 0x140714, emissiveIntensity: 0.24, metalness: 0.56, roughness: 0.38 },
+            accent: { color: 0xff5c9e, emissive: 0xa61d5c, emissiveIntensity: 0.66, metalness: 0.82, roughness: 0.12 },
+            cane: { color: 0xffe6f2, emissive: 0x5c2745, emissiveIntensity: 0.26 },
+            star: { color: 0xfff2f8, emissive: 0xff94c4 },
+            dust: { color: 0xffd9eb, opacity: 0.92 },
+            frame: { color: 0xf7c6da, emissive: 0x57263d, emissiveIntensity: 0.24 },
+            snow: { color: 0xffeef6, opacity: 0.94 },
+        },
+    },
 };
 
 export const CONFIG = {

@@ -34,6 +34,23 @@
     --inner-highlight: inset 0 1px 0 rgba(235, 247, 255, 0.2);
 }
 
+:root[data-theme='sakura'] {
+    --bg-gradient: radial-gradient(circle at 50% 42%, #241029 0%, #150819 54%, #09040d 100%);
+    --bg-solid: #0d0611;
+    --accent: #ffc6df;
+    --accent-soft: rgba(255, 188, 218, 0.38);
+    --accent-faint: rgba(255, 188, 218, 0.16);
+    --accent-glow: rgba(255, 152, 200, 0.48);
+    --accent-text: #fff3f8;
+    --title-gradient: linear-gradient(to bottom, #fffbfd 0%, #ffd4e7 58%, #e48ab4 100%);
+    --title-shadow: 0 0 42px rgba(255, 166, 210, 0.68);
+    --hint-color: rgba(255, 204, 228, 0.64);
+    --panel-bg: rgba(24, 10, 26, 0.56);
+    --panel-hover-bg: rgba(255, 202, 226, 0.94);
+    --card-bg: rgba(19, 8, 22, 0.92);
+    --inner-highlight: inset 0 1px 0 rgba(255, 232, 244, 0.2);
+}
+
 /* ============ 基础 ============ */
 body {
     margin: 0;
@@ -69,6 +86,13 @@ body {
     background:
         radial-gradient(ellipse 86% 28% at 50% 103%, rgba(226, 240, 255, 0.56) 0%, rgba(164, 206, 250, 0.22) 42%, rgba(70, 120, 195, 0.05) 68%, rgba(0, 0, 0, 0) 84%),
         radial-gradient(circle at 50% 42%, rgba(176, 218, 255, 0.14) 0%, rgba(110, 165, 235, 0.04) 36%, rgba(0, 0, 0, 0) 64%);
+}
+
+:root[data-theme='sakura'] #atmosphere-glow {
+    opacity: 1;
+    background:
+        radial-gradient(ellipse 86% 28% at 50% 103%, rgba(255, 196, 224, 0.5) 0%, rgba(230, 132, 184, 0.22) 42%, rgba(152, 74, 148, 0.06) 68%, rgba(0, 0, 0, 0) 84%),
+        radial-gradient(circle at 50% 42%, rgba(255, 174, 216, 0.15) 0%, rgba(190, 108, 186, 0.05) 38%, rgba(0, 0, 0, 0) 66%);
 }
 
 /* ============ 加载遮罩 ============ */
