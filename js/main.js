@@ -5,9 +5,9 @@ import { CONFIG, STATE, applyQuality } from './config.js';
 import { initScene, composer, controls, mainGroup, clock } from './scene.js';
 import { createTree, createDust, updateStar } from './tree.js';
 import { createSnow, updateSnow } from './snow.js';
-import { initPhotos, loadInitialPhotos } from './photos.js';
+import { initPhotos, loadInitialPhotos, updatePhotoLinks } from './photos.js';
 import { updateParticles } from './particle.js';
-import { initGestures } from './gestures.js';
+import { initGestures } from './gestures.js?v=5';
 import { initUI, hideLoader, setStatus } from './ui.js';
 import { initDemo, isDemoMode, updateDemo } from './demo.js';
 import { particleSystem } from './particle.js';
@@ -65,6 +65,7 @@ function animate() {
     mainGroup.updateMatrixWorld(true);
 
     updateParticles(dt, STATE.mode, STATE.focusTarget);
+    updatePhotoLinks(dt, STATE.mode);
     updateSnow(dt);
     updateStar();
 

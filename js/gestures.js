@@ -20,25 +20,55 @@ const MODE_LABEL = {
     FOCUS: '捏合 · 看照片',
 };
 
-// 连续出错多少帧才提示用户（偶发单帧失败不值得打扰）
+// 连续出错多少帧尝试切 CPU 兜底
+const FALLBACK_LIMIT = 10;
 const ERROR_LIMIT = 30;
+const DETECT_INTERVAL_MS = 33; // ~30fps
 
+let visionFileset = null;
 let handLandmarker = null;
+let usingCpuFallback = false;
+let fallbackInProgress = false;
 let video = null;
-let lastVideoTime = -1;
+let enhanceCanvas = null;
+let enhanceCtx = null;
+let lastDetectTime = 0;
+let lastTimestampMs = 0;
 let consecutiveErrors = 0;
+
+function createLandmarkerOptions(delegate) {
+    return {
+        baseOptions: { modelAssetPath: MODEL_PATH, delegate },
+        runningMode: 'VIDEO',
+        numHands: 1,
+        // 调低置信度门槛，显著提升全屏暗光环境下的手势识别与持续追踪稳定性
+        minHandDetectionConfidence: 0.3,
+        minHandPresenceConfidence: 0.3,
+        minTrackingConfidence: 0.3,
+    };
+}
+
+/** 离屏低分画布实时提亮增对比，专供 MediaPipe 暗光识别使用。 */
+function getEnhancedFrame(srcVideo) {
+    if (!enhanceCanvas) {
+        enhanceCanvas = document.createElement('canvas');
+        enhanceCanvas.width = 320;
+        enhanceCanvas.height = 240;
+        enhanceCtx = enhanceCanvas.getContext('2d', { willReadFrequently: false });
+    }
+    if (!enhanceCtx) return srcVideo;
+    enhanceCtx.filter = 'brightness(1.45) contrast(1.18)';
+    enhanceCtx.drawImage(srcVideo, 0, 0, enhanceCanvas.width, enhanceCanvas.height);
+    return enhanceCanvas;
+}
 
 /** @returns {Promise<boolean>} 手势是否成功启用 */
 export async function initGestures() {
     video = document.getElementById('webcam');
 
     try {
-        const vision = await FilesetResolver.forVisionTasks(WASM_PATH);
-        handLandmarker = await HandLandmarker.createFromOptions(vision, {
-            baseOptions: { modelAssetPath: MODEL_PATH, delegate: 'GPU' },
-            runningMode: 'VIDEO',
-            numHands: 1,
-        });
+        visionFileset = await FilesetResolver.forVisionTasks(WASM_PATH);
+        handLandmarker = await HandLandmarker.createFromOptions(visionFileset, createLandmarkerOptions('GPU'));
     } catch (err) {
         console.warn('[tree] 手势模型加载失败，仅鼠标模式可用', err);
         disableWebcamUI('手势模型加载失败 · 鼠标仍可操作');
@@ -56,6 +86,7 @@ export async function initGestures() {
         });
         video.srcObject = stream;
         video.addEventListener('loadeddata', predictWebcam, { once: true });
+        document.addEventListener('fullscreenchange', resumeWebcamAfterFullscreen);
         setStatus('摄像头已开启，伸手试试');
         return true;
     } catch (err) {
@@ -71,19 +102,54 @@ function disableWebcamUI(message) {
     setStatus(message);
 }
 
+function resumeWebcamAfterFullscreen() {
+    lastDetectTime = 0;
+    if (video?.srcObject && video.paused) {
+        video.play().catch(() => {});
+    }
+}
+
+async function switchToCpuFallback() {
+    if (usingCpuFallback || fallbackInProgress || !visionFileset) return;
+    fallbackInProgress = true;
+    try {
+        const cpuLandmarker = await HandLandmarker.createFromOptions(visionFileset, createLandmarkerOptions('CPU'));
+        handLandmarker?.close?.();
+        handLandmarker = cpuLandmarker;
+        usingCpuFallback = true;
+        consecutiveErrors = 0;
+        console.info('[tree] 已自动切换至 CPU 手势识别模式');
+    } catch (err) {
+        console.warn('[tree] 切换 CPU 手势模式失败', err);
+    } finally {
+        fallbackInProgress = false;
+    }
+}
+
 function predictWebcam() {
-    // rAF 必须排在最前：一旦 detectForVideo 抛错（video 尚未就绪、GPU 上下文
-    // 丢失、ROI 异常），循环就再也排不上队，手势会在余下的整个会话里静默失效。
     requestAnimationFrame(predictWebcam);
 
-    if (!handLandmarker || video.currentTime === lastVideoTime) return;
-    lastVideoTime = video.currentTime;
+    if (!handLandmarker || fallbackInProgress || !video || video.readyState < 2 || !video.videoWidth) return;
+    if (video.paused && video.srcObject) {
+        video.play().catch(() => {});
+        return;
+    }
+
+    const now = performance.now();
+    if (now - lastDetectTime < DETECT_INTERVAL_MS) return;
+    lastDetectTime = now;
+
+    // MediaPipe 要求时间戳严格单调递增
+    const ts = Math.max(Math.floor(now), lastTimestampMs + 1);
+    lastTimestampMs = ts;
 
     try {
-        processGestures(handLandmarker.detectForVideo(video, performance.now()));
+        processGestures(handLandmarker.detectForVideo(getEnhancedFrame(video), ts));
     } catch (err) {
-        // 偶发一帧失败无所谓，下一帧再来；连续失败才值得提醒
-        if (++consecutiveErrors === ERROR_LIMIT) {
+        consecutiveErrors++;
+        if (consecutiveErrors === FALLBACK_LIMIT && !usingCpuFallback) {
+            switchToCpuFallback();
+        } else if (consecutiveErrors === ERROR_LIMIT) {
             console.warn(`[tree] 手势识别连续 ${ERROR_LIMIT} 帧出错，已降级为鼠标操作`, err);
             setStatus('手势识别异常 · 鼠标仍可操作');
         }

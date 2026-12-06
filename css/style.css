@@ -353,14 +353,28 @@ input[type='file'] {
     color: #070c16;
 }
 
-/* ============ 放大沉浸模式（屏蔽所有干扰信息） ============ */
+/* ============ 放大沉浸模式（屏蔽所有干扰信息，但保持摄像头后台解码） ============ */
 .immersive-mode .controls-wrapper,
-.immersive-mode .name-editor,
-.immersive-mode #webcam-wrapper {
+.immersive-mode .name-editor {
     opacity: 0 !important;
     pointer-events: none !important;
     visibility: hidden !important;
     transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.immersive-mode #webcam-wrapper,
+.ui-hidden-all #webcam-wrapper {
+    /* 保持在顶层不被画布遮挡，缩成 2px 极淡微点贴死左下角：肉眼无干扰，同时彻底规避 Chromium 遮挡剔除暂停视频解码 */
+    z-index: 50 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 2px !important;
+    height: 2px !important;
+    opacity: 0.02 !important;
+    pointer-events: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
 }
 
 .immersive-mode .title-block {
@@ -415,8 +429,7 @@ input[type='file'] {
 }
 
 /* ============ 快捷键状态 ============ */
-.ui-hidden-all #ui-layer,
-.ui-hidden-all #webcam-wrapper {
+.ui-hidden-all #ui-layer {
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
